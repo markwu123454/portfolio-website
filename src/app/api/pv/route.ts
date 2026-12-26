@@ -1,16 +1,15 @@
 import { after, type NextRequest } from 'next/server';
-import { logVisit } from '@/lib/visitors';
+import { isPath, logVisit } from '@/lib/visitors';
 
 // Receives a beacon from <PageViewTracker> for each client-side navigation. The body is the
-// plain path + query string. Anyone can post here, so only accept something shaped like a path.
-const MAX_PATH = 500;
+// plain path + query string.
 
 export async function POST(request: NextRequest) {
     const path = (await request.text()).trim();
-    if (!path.startsWith('/') || path.startsWith('//') || path.length > MAX_PATH) {
+    if (!isPath(path)) {
         return new Response(null, { status: 400 });
     }
 
-    after(() => logVisit(request.headers, path));
+    after(() => logVisit(request.headers, { event: 'nav', path }));
     return new Response(null, { status: 204 });
 }

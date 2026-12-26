@@ -377,3 +377,4 @@
     line-height: 1.6;
 }
 .docFooter i { font-style: italic; color: var(--fg-muted); }
+.docFooter a { color: var(--fg-muted); text-decoration: underline; text-underline-offset: 3px; }

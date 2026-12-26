@@ -6,7 +6,7 @@
  *
  *   [ name + locale ]   [ work links ]   [ writing links ]   [ contact ]
  *
- * The version / EOF line sits in the same block, under a hairline.
+ * The version / privacy / EOF line sits in the same block, under a hairline.
  */
 
 import Link from 'next/link';
@@ -52,6 +52,7 @@ export function Footer() {
 
             <div className="flex justify-between items-baseline mt-6 pt-3 border-t border-rule font-mono text-[11px] tracking-mono text-fg-soft">
                 <span>— v1 · 2026.05</span>
+                <Link href="/privacy" className="hover:text-accent transition-colors">Privacy</Link>
                 <span>EOF</span>
             </div>
         </footer>

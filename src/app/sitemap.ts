@@ -13,6 +13,7 @@ const STATIC_PATHS = [
     '/projects',
     '/about',
     '/contact',
+    '/privacy',
     '/experiments',
     '/experiments/digital-footprint',
     '/experiments/pull-planner',

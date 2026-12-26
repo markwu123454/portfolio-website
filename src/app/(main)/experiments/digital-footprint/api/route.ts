@@ -8,8 +8,8 @@
  *   • free external enrichment of that IP — Vercel geo headers, ip-api.com
  *     proxy/hosting/mobile flags, and a reverse-DNS (PTR) lookup
  *
- * Runs on the Node runtime (reverse DNS needs `node:dns`). Nothing is stored
- * or logged; the IP is used for this one lookup and the response is no-store.
+ * Runs on the Node runtime (reverse DNS needs `node:dns`). This route stores
+ * nothing; the IP is used for this one lookup and the response is no-store.
  *
  * Note on header fidelity: these are the headers carried by the fetch() to
  * this endpoint. Most (user-agent, accept-language, client hints, IP) are

@@ -12,10 +12,12 @@
  *     public data — geolocation, reverse DNS, proxy/VPN reputation (Section C).
  *
  * The client renders both. No animations: each value shows a placeholder until
- * its source resolves, then settles. Nothing is stored or logged.
+ * its source resolves, then settles. This page stores nothing; the site-wide
+ * visit log (src/lib/visitors.ts) is separate and does keep the IP and headers.
  */
 
 import React, {useEffect, useMemo, useState} from "react";
+import Link from "next/link";
 import styles from "./footprint.module.css";
 
 // ----------------------------- Types -----------------------------
@@ -1071,7 +1073,7 @@ export default function DigitalFootprintPage() {
             </section>
 
             <footer className={styles.docFooter}>
-                <span>Nothing here is stored or logged. The server gathered the <i>sent</i> and <i>looked-up</i> rows once for this page view and discarded them; everything <i>read</i> runs in your browser and is never sent back.</span>
+                <span>This page doesn&apos;t store any of this. The server gathered the <i>sent</i> and <i>looked-up</i> rows once to show you and discarded them; everything <i>read</i> runs in your browser and is never sent back. Separately, the site keeps a visit log that includes your IP address and browser details: see <Link href="/privacy">Privacy</Link>.</span>
             </footer>
         </div>
     );

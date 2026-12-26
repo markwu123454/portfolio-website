@@ -18,7 +18,8 @@ function isPageLoad(request: NextRequest): boolean {
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
     if (visitorLoggingEnabled && request.method === 'GET' && isPageLoad(request)) {
-        event.waitUntil(logVisit(request.headers, request.nextUrl.pathname + request.nextUrl.search));
+        const { pathname, search } = request.nextUrl;
+        event.waitUntil(logVisit(request.headers, { event: 'load', path: pathname + search }));
     }
     return NextResponse.next();
 }

@@ -62,7 +62,7 @@ export default function AboutPage() {
                         [
                             ['Software', ['TypeScript', 'Python', 'React / Next.js', 'FastAPI', 'Tauri']],
                             ['Familiar', ['Rust', 'C++']],
-                            ['Hardware', ['Pixhawk 6X + 6C', 'Raspberry Pi 4', 'ESP32', 'Arduino', 'MAVLink']],
+                            ['Hardware', ['Pixhawk', 'Raspberry Pi', 'ESP32', 'Arduino', 'MAVLink']],
                             ['CAD', ['SolidWorks (primary)', 'Onshape', 'Fusion 360']],
                             ['Workshop', ['3D printing', 'Soldering']],
                         ] as Array<[string, string[]]>
@@ -117,11 +117,11 @@ export default function AboutPage() {
                     <div className="grid gap-4 max-w-155 text-[15.5px] leading-[1.7] text-fg-muted">
                         <p className="m-0">
                             Mechanical engineering student at UC Merced, aerospace emphasis, with a minor in Data
-                            Science and Computing, class of 2030. I started engineering with VEX IQ and LEGO EV3 in middle school, moved on to combat robotics
+                            Science and Computing, class of 2030. I started engineering with VEX IQ and LEGO FLL in middle school, moved on to combat robotics
                             for three years, then FRC with Team 3473, on the CAD subteam and as the scouting app’s technical lead.
                         </p>
                         <p className="m-0">
-                            At UC Merced I’m an undergraduate researcher in Carpin’s lab, on the Robotics Society’s BattleBots
+                            At UC Merced I’m an undergraduate researcher in Robotics@UCMerced, on the Robotics Society’s BattleBots
                             team, and in AIAA on the Design/Build/Fly, UAV, and CubeSat subteams.
                         </p>
                         <p className="m-0">

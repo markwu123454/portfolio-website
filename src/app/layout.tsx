@@ -22,11 +22,11 @@ export const metadata: Metadata = {
         template: '%s · Mark Wu',
     },
     description:
-        'Robots, drones, and the software that runs them. Class of 2030.',
+        'Mechanical engineering at UC Merced, aerospace emphasis.',
     openGraph: {
         title: 'Mark Wu, UC Merced Undergrad',
         description:
-            'Robots, drones, and the software that runs them. Class of 2030.',
+            'Mechanical engineering at UC Merced, aerospace emphasis.',
         type: 'website',
     },
 };

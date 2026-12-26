@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
             // Combat robotics moved to /projects/infernope; /projects/combat stays free for new work.
             { source: '/work/combat', destination: '/projects/infernope', statusCode: 301 },
             { source: '/work/:slug*', destination: '/projects/:slug*', statusCode: 301 },
+            // Projects, About, Contact and the list of experiments are on the home page now. Temporary (307)
+            // so browsers don't cache them.
+            { source: '/projects', destination: '/#work', statusCode: 307 },
+            { source: '/projects/sprocketstats-com', destination: '/#sprocketstats', statusCode: 307 },
+            { source: '/projects/:slug', destination: '/#:slug', statusCode: 307 },
+            { source: '/about', destination: '/#about', statusCode: 307 },
+            { source: '/contact', destination: '/#contact', statusCode: 307 },
+            { source: '/experiments', destination: '/#experiments', statusCode: 307 },
             // /now was retired; send old links home.
             { source: '/now', destination: '/', statusCode: 301 },
             // MercedTime's privacy policy and terms moved to their own site. Older extension builds

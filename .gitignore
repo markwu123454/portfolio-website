@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 /package-lock.json
 /public/resources/
+
+# hero video source clips (big); the stitched video is in /public/hero
+/hero/*.mp4

@@ -6,8 +6,8 @@ import turretAngle from './turret-angle.webp';
 export default defineProject({
     slug: 'harbinger',
     title: 'Harbinger',
-    subtitle: 'differential turret with a coilgun actuator.',
-    summary: 'Closed-loop heading control on an ESP32, a programmable high-voltage coil driver, and a Qt app over Bluetooth.',
+    subtitle: 'differential pan and tilt turret.',
+    summary: 'Closed-loop heading control on an ESP32 and a Qt app over Bluetooth.',
     domain: 'Robotics',
     status: 'paused',
     years: { start: 2025 },
@@ -30,8 +30,6 @@ export default defineProject({
     stats: [
         { label: 'MCU', value: 'ESP32' },
         { label: 'Drive', value: 'Gimbal motors · FOC' },
-        { label: 'Actuator', value: 'Coilgun · 3–5 stage' },
-        { label: 'Projectile', value: 'Steel bearings' },
     ],
 
     highlights: [

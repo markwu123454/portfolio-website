@@ -174,7 +174,7 @@ export const PROJECTS: Project[] = [
         num: '09',
         href: '/projects/harbinger',
         title: 'Harbinger',
-        blurb: 'Embedded C++ turret with coilgun actuator and closed-loop pid control.',
+        blurb: 'Embedded C++ turret with closed-loop pid control.',
         status: 'paused',
         domain: 'Robotics',
         year: '2025 – present',

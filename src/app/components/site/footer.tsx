@@ -6,7 +6,7 @@
  *
  *   [ name + locale ]   [ work links ]   [ writing links ]   [ contact ]
  *
- * The version / privacy / EOF line sits in the same block, under a hairline.
+ * The privacy / EOF line sits in the same block, under a hairline.
  */
 
 import Link from 'next/link';
@@ -18,19 +18,19 @@ export function Footer() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 text-[13px] leading-snug">
                 <Column>
                     <div className="font-mono text-[11px] text-fg-muted leading-relaxed">
-                        <div className="text-fg mb-1 tracking-mono">MARK WU · 2026</div>
+                        <div className="text-fg mb-1 tracking-mono">MARK WU</div>
                         <div>Merced, CA</div>
                         <div>UC Merced · 2030</div>
                     </div>
                 </Column>
 
                 <Column heading="Work">
-                    <FLink href="/projects">All projects</FLink>
-                    <FLink href="/experiments">Experiments</FLink>
+                    <FLink href="/#work">Projects</FLink>
+                    <FLink href="/#experiments">Experiments</FLink>
                 </Column>
 
                 <Column heading="Writing">
-                    <FLink href="/about">About</FLink>
+                    <FLink href="/#about">About</FLink>
                     <FLink href="/resume.pdf#view=FitV" external>Resume.pdf</FLink>
                 </Column>
 
@@ -51,7 +51,6 @@ export function Footer() {
             </div>
 
             <div className="flex justify-between items-baseline mt-6 pt-3 border-t border-rule font-mono text-[11px] tracking-mono text-fg-soft">
-                <span>— v1 · 2026.05</span>
                 <Link href="/privacy" className="hover:text-accent transition-colors">Privacy</Link>
                 <span>EOF</span>
             </div>

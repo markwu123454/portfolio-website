@@ -1,20 +1,15 @@
 /**
- * /sitemap.xml. Project pages come from content/projects, so a new
- * project shows up here on its own; add other new pages to STATIC_PATHS.
+ * /sitemap.xml. Add new pages to STATIC_PATHS. Projects are panels on the
+ * home page, so they have no entries of their own.
  */
 
 import type { MetadataRoute } from 'next';
-import { PROJECT_PAGES } from '@/content/projects';
 
 const SITE = 'https://markwu.org';
 
 const STATIC_PATHS = [
     '',
-    '/projects',
-    '/about',
-    '/contact',
     '/privacy',
-    '/experiments',
     '/experiments/digital-footprint',
     '/experiments/pull-planner',
     '/experiments/snake',
@@ -23,8 +18,5 @@ const STATIC_PATHS = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        ...STATIC_PATHS.map((path) => ({ url: `${SITE}${path}` })),
-        ...PROJECT_PAGES.map((p) => ({ url: `${SITE}/projects/${p.slug}` })),
-    ];
+    return STATIC_PATHS.map((path) => ({ url: `${SITE}${path}` }));
 }

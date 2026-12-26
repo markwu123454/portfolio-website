@@ -101,7 +101,7 @@ export default defineShowcase({
                     ]}
                 />
             ),
-            href: '/experiments',
+            href: '/#experiments',
         },
     ],
 });

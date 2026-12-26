@@ -3,18 +3,16 @@
 /**
  * Header — site nav bar.
  *
- * Sticky, hairline-bottomed, token-driven. Auto-derives the active
- * nav item from the current pathname so callers don't pass it.
+ * Sticky, hairline-bottomed, token-driven.
  *
  * Desktop:
- *   [ MW · Mark Wu ]   [ Work Experiments Now About Contact ]
+ *   [ MW · Mark Wu ]   [ Work About Contact ]
  *
  * Mobile:
  *   [ MW · Mark Wu ]   [ ☰ ]
  *   → hamburger opens a full-screen drawer with all nav links
  *
- * Music removed from nav — it's a small single page, accessible via
- * /projects or direct URL. Search hint removed — no implementation behind it.
+ * Work, About and Contact jump to sections of the home page.
  */
 
 import Link from 'next/link';
@@ -22,7 +20,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 export function Header() {
-    const active = routeToKey(usePathname());
     const [drawerOpen, setDrawerOpen] = useState(false);
     const drawerRef = useRef<HTMLDivElement>(null);
     const pathname = usePathname();
@@ -59,10 +56,9 @@ export function Header() {
 
                     {/* Desktop nav */}
                     <nav className="hidden md:flex items-center gap-5.5">
-                        <NavLink href="/projects" active={active === 'projects'}>Projects</NavLink>
-                        <NavLink href="/experiments" active={active === 'experiments'}>Experiments</NavLink>
-                        <NavLink href="/about"   active={active === 'about'}>About</NavLink>
-                        <NavLink href="/contact" active={active === 'contact'}>Contact</NavLink>
+                        <NavLink href="/#work">Work</NavLink>
+                        <NavLink href="/#about">About</NavLink>
+                        <NavLink href="/#contact">Contact</NavLink>
                     </nav>
 
                     {/* Mobile right side */}
@@ -132,45 +128,19 @@ export function Header() {
 
                 {/* Drawer links */}
                 <nav className="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-1">
-                    <DrawerLink href="/projects" active={active === 'projects'} onClick={() => setDrawerOpen(false)}>
-                        Projects
+                    <DrawerLink href="/#work" onClick={() => setDrawerOpen(false)}>
+                        Work
                     </DrawerLink>
-                    <DrawerLink href="/experiments" active={active === 'experiments'} onClick={() => setDrawerOpen(false)}>
-                        Experiments
-                    </DrawerLink>
-                    <DrawerLink href="/about" active={active === 'about'} onClick={() => setDrawerOpen(false)}>
+                    <DrawerLink href="/#about" onClick={() => setDrawerOpen(false)}>
                         About
                     </DrawerLink>
-                    <DrawerLink href="/contact" active={active === 'contact'} onClick={() => setDrawerOpen(false)}>
+                    <DrawerLink href="/#contact" onClick={() => setDrawerOpen(false)}>
                         Contact
                     </DrawerLink>
                 </nav>
-
-                {/* Drawer footer */}
-                <div className="px-5 py-4 border-t border-rule">
-                    <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-fg-soft">
-                        v1 · 2026.05
-                    </span>
-                </div>
             </div>
         </>
     );
-}
-
-/* ─────────────────────────────────────────────────────────────────
-   Routing → active-key resolver. Longest-prefix match so
-   /projects/harbinger still highlights "Projects".
-   ───────────────────────────────────────────────────────────────── */
-
-type ActiveKey = 'home' | 'projects' | 'experiments' | 'about' | 'contact';
-
-function routeToKey(pathname: string | null): ActiveKey {
-    if (!pathname || pathname === '/') return 'home';
-    if (pathname.startsWith('/projects'))    return 'projects';
-    if (pathname.startsWith('/experiments')) return 'experiments';
-    if (pathname.startsWith('/about'))       return 'about';
-    if (pathname.startsWith('/contact'))     return 'contact';
-    return 'home';
 }
 
 /* ─────────────────────────────────────────────────────────────────
@@ -197,39 +167,32 @@ function Wordmark() {
 
 function NavLink({
                      href,
-                     active,
                      children,
                  }: {
     href: string;
-    active?: boolean;
     children: ReactNode;
 }) {
     return (
         <Link
             href={href}
             className={`
-                relative
                 font-mono text-xs tracking-[0.08em] uppercase
                 py-1 no-underline
                 transition-colors duration-150
-                hover:text-accent
-                ${active ? 'text-fg font-semibold' : 'text-fg-muted'}
+                text-fg-muted hover:text-accent
             `}
         >
             {children}
-            {active && <ActiveIndicator />}
         </Link>
     );
 }
 
 function DrawerLink({
                         href,
-                        active,
                         onClick,
                         children,
                     }: {
     href: string;
-    active?: boolean;
     onClick: () => void;
     children: ReactNode;
 }) {
@@ -242,24 +205,10 @@ function DrawerLink({
                 px-3 py-3 rounded
                 font-mono text-xs tracking-[0.08em] uppercase
                 no-underline transition-colors duration-150
-                ${active
-                ? 'text-fg font-semibold bg-accent-soft'
-                : 'text-fg-muted hover:text-fg hover:bg-accent-soft'}
+                text-fg-muted hover:text-fg hover:bg-accent-soft
             `}
         >
             {children}
-            {active && (
-                <span aria-hidden className="w-1.25 h-1.25 rounded-full bg-accent shrink-0" />
-            )}
         </Link>
-    );
-}
-
-function ActiveIndicator() {
-    return (
-        <span
-            aria-hidden
-            className="absolute left-0 right-0 -bottom-0.5 h-0.5 bg-accent rounded-full"
-        />
     );
 }

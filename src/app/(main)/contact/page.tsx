@@ -183,7 +183,7 @@ export default function ContactPage() {
                             {
                                 kicker: 'Resume',
                                 label: 'resume.pdf',
-                                meta: 'one page · updated 2026.08',
+                                meta: 'one page · updated 2026.12',
                                 href: '/resume.pdf#view=FitV',
                                 glyph: '↓',
                                 external: true,

@@ -1,4 +1,4 @@
-import { Brief, Shot } from '@/app/components/project/media';
+import { Shot } from '@/app/components/project/media';
 import { defineShowcase } from './types';
 import broadcastSplit from '../projects/sprocketstats/v3/broadcast-view-split.png';
 import fieldTags from '../projects/sprocketstats/v3/webcast-apriltags.png';
@@ -20,8 +20,8 @@ export default defineShowcase({
     description: 'Applied ML for FRC scouting: match prediction, and a computer-vision rebuild with broadcast alignment and field mapping done and robot detection, tracking and pose unfinished.',
 
     stats: [
-        { label: 'Prediction', value: '~87% win/loss' },
-        { label: 'vs Statbotics', value: 'No sig. difference' },
+        { label: 'Used live', value: '3 competitions' },
+        { label: 'Finished', value: 'Alignment · OCR · homography' },
         { label: 'Models', value: 'YOLO · ByteTrack · HRNet' },
         { label: 'Data', value: '218 matches · 73 teams' },
     ],
@@ -61,19 +61,6 @@ export default defineShowcase({
             span: 'wide',
         },
         {
-            title: 'Match prediction',
-            caption: 'Ensemble predictor, tested on ~90 late-event matches.',
-            media: (
-                <Brief
-                    items={[
-                        ['Win / loss', '~87% predicted'],
-                        ['vs Statbotics', 'No significant difference'],
-                    ]}
-                />
-            ),
-            href: '/projects/sprocketstats',
-        },
-        {
             title: 'Keypoints',
             caption: 'HRNet pose estimation for each robot’s centre, unfinished at handoff.',
             media: <Shot src={keypoints} alt="Reefscape broadcast frame from the Curie Division, used for HRNet keypoint detection." />,
@@ -108,6 +95,7 @@ export default defineShowcase({
             caption: 'Per-robot contributions from scouted data.',
             media: <Shot src={matchReview} alt="Match review: red and blue bars comparing each robot’s scouted contributions." />,
             href: '/projects/sprocketstats',
+            span: 'wide',
         },
     ],
 });

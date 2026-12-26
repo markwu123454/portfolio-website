@@ -117,7 +117,7 @@ export const WORK: WorkItem[] = [
         slug: 'sprocket-frc',
         title: 'FRC Team 3473',
         line: 'Two seasons on the CAD subteam',
-        text: 'I designed the intake and climb in 2025, then the indexer, storage and superstructure in 2026. I also repaired the team’s 60 W CO2 laser cutter and ran it.',
+        text: 'I designed the intake and climb in 2025, then the indexer in 2026, which includes the storage and superstructure. I also repaired the team’s 60 W CO2 laser cutter and ran it.',
         tile: { src: frc2025, position: '50% 62%' },
         size: 'big',
         links: [

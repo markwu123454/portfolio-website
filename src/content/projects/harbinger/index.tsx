@@ -6,11 +6,11 @@ import turretAngle from './turret-angle.webp';
 export default defineProject({
     slug: 'harbinger',
     title: 'Harbinger',
-    subtitle: 'differential pan and tilt turret.',
-    summary: 'Closed-loop heading control on an ESP32 and a Qt app over Bluetooth.',
+    subtitle: 'pan and tilt camera tracker.',
+    summary: 'Motorized pan and tilt mount that follows a selected face or hand.',
     domain: 'Robotics',
     status: 'paused',
-    years: { start: 2025 },
+    years: { start: 2026, end: 2026 },
     role: 'Solo',
 
     hero: (
@@ -22,7 +22,7 @@ export default defineProject({
     ),
     thumb: turretAngle,
 
-    stack: ['ESP32', 'SimpleFOC', 'C++', 'Qt', 'Bluetooth'],
+    stack: ['ESP32', 'SimpleFOC', 'Tauri'],
     links: [
         { kind: 'repo', label: 'Harbinger', href: 'https://github.com/markwu123454/Harbinger' },
         { kind: 'repo', label: 'HarbingerApp', href: 'https://github.com/markwu123454/HarbingerApp' },
@@ -41,6 +41,6 @@ export default defineProject({
     ],
 
     outlook: {
-        now: 'Only the differential geared base is built, and the Qt app can enable it and move it by hand. Haven’t gotten to mounting anything on it, or tuning the voltage and speed of the motors.',
+        now: 'Two gimbal motors drive the mount through a geared differential, with field-oriented control on an ESP32 and detection on a laptop.',
     },
 });

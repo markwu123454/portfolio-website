@@ -28,7 +28,7 @@ export default defineShowcase({
 
     feature: {
         title: 'Team 3473, 2026',
-        caption: 'Rebuilt season. I designed its indexer, storage and superstructure.',
+        caption: 'Rebuilt season. I designed its indexer, including storage and superstructure.',
         media: <CadRender src={rebuilt} alt="CAD of Team 3473’s 2026 Rebuilt robot with purple TEAM SPROCKET bumpers." priority sizes="(max-width: 768px) 100vw, 1100px" />,
         href: '/projects/sprocket-frc',
     },

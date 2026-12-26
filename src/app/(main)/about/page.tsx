@@ -122,7 +122,7 @@ export default function AboutPage() {
                         </p>
                         <p className="m-0">
                             At UC Merced I’m an undergraduate researcher in Robotics@UCMerced, on the Robotics Society’s BattleBots
-                            team, and in AIAA on the Design/Build/Fly, UAV, and CubeSat subteams.
+                            team, and in AIAA on the UAV and CubeSat subteams.
                         </p>
                         <p className="m-0">
                             My current obsession is with drones and autonomous programs. I remix music occasionally.

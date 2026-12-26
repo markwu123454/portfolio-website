@@ -11,13 +11,13 @@ export default defineProject({
     slug: 'sprocketstats',
     title: 'SprocketStats Scouting',
     subtitle: 'real-time scouting for FRC.',
-    summary: 'Scouting app, prediction and data sharing for Team 3473. Predicts match results as well as Statbotics does.',
+    summary: 'Scouting app, prediction and data sharing for Team 3473.',
     description:
         'A full-stack scouting platform for FRC: field-mapped input, ensemble match prediction, and guest sharing for alliance partners. Handed off to Team 3473 with a computer-vision rebuild partway done.',
     domain: 'Software',
     status: 'archived',
     statusNote: 'handed off',
-    years: { start: 2024, end: 2026 },
+    years: { start: 2025, end: 2026 },
     role: 'Architect · de facto technical lead',
     affiliation: 'FRC Team 3473',
 
@@ -36,7 +36,6 @@ export default defineProject({
         { label: 'Matches', value: '218' },
         { label: 'Teams', value: '73' },
         { label: 'Events', value: '3' },
-        { label: 'Win/loss', value: '~87% predicted' },
     ],
 
     highlights: [
@@ -77,10 +76,6 @@ export default defineProject({
             body: 'Done: webcast matching, audio alignment, custom template-matching OCR for the broadcast, and homography field mapping. Unfinished at handoff: HRNet pose estimation, YOLO + ByteTrack detection and tracking, and an RNN for path categorization.',
         },
         {
-            date: '2026', kind: 'event', label: '~87%', tone: 'good', title: 'Prediction on par with Statbotics',
-            body: 'Random Forest + K-Means ensemble, trained only on earlier matches from the event. Win/loss over about 90 late-qualification and playoff matches; no significant difference from Statbotics EPA at 95% confidence.',
-        },
-        {
             date: '2026', kind: 'release', title: 'Updated for the Rebuilt season',
             body: 'Shot slider, field map, and task buttons changed from click to hold between events.',
         },
@@ -91,6 +86,6 @@ export default defineProject({
     ],
 
     outlook: {
-        now: 'I architected it and wrote the majority of the code; three teammates contributed with my direction and code review. It ran live at 3 competitions, including both 2026 CA district events, logging 218 matches across 73 teams. Since graduating I’ve handed it to the team and don’t expect to work on it further.',
+        now: 'I created the app and designed the majority of it; three teammates contributed with my direction and code review. It ran live at 3 competitions, including both 2026 CA district events, logging 218 matches across 73 teams. Since graduating I’ve handed it to the team and don’t expect to work on it further.',
     },
 });

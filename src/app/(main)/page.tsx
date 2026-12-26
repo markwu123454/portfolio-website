@@ -86,7 +86,7 @@ export default function HomePage() {
                             </p>
                             <p className="m-0">
                                 At UC Merced I’m an undergraduate researcher in Robotics@UCMerced, on the Robotics Society’s
-                                BattleBots team, and in AIAA on the Design/Build/Fly, UAV, and CubeSat subteams.
+                                BattleBots team, and in AIAA on the UAV and CubeSat subteams.
                             </p>
                         </div>
                         <div className="grid gap-6">

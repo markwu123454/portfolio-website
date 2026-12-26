@@ -38,7 +38,7 @@ export default defineProject({
     description: 'Three years of combat robotics. Twelve robots, one end-of-year tournament win.',
     domain: 'Robotics',
     status: 'archived',
-    years: { start: 2020, end: 2024 },
+    years: { start: 2021, end: 2024 },
     role: 'Founder & Captain',
 
     hero: <CadRender src={goodGameCad} alt="CAD of Good Game: a teal and white chassis with a vertical disk weapon and three front wedges." priority />,

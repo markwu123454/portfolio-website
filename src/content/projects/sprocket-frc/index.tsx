@@ -35,7 +35,7 @@ export default defineProject({
     ],
     stats: [
         { label: '2025 · Reefscape', value: 'Intake · climb' },
-        { label: '2026 · Rebuilt', value: 'Indexer · storage · superstructure' },
+        { label: '2026 · Rebuilt', value: 'Indexer, with storage + superstructure' },
         { label: 'Printed parts, 2026', value: '~1 kg PLA · ~3 kg TPU' },
     ],
 
@@ -66,7 +66,7 @@ export default defineProject({
     ],
 
     milestones: [
-        { date: '2026', kind: 'event', title: 'Rebuilt season', body: 'Designed the indexer, storage and superstructure. Pushed for wider use of 3D printing; the team leaned heavily on its Bambu H2D, and the robot carries roughly 1 kg of PLA and 3 kg of TPU in printed parts.' },
+        { date: '2026', kind: 'event', title: 'Rebuilt season', body: 'Designed the indexer, which includes the storage and superstructure. Pushed for wider use of 3D printing; the team leaned heavily on its Bambu H2D, and the robot carries roughly 1 kg of PLA and 3 kg of TPU in printed parts.' },
         { date: '2025', kind: 'event', title: 'Laser cutter back in service', body: 'Repaired the team’s 60 W CO2 laser cutter for the second season, then ran it for plywood and acrylic.' },
         { date: '2025', kind: 'event', title: 'Reefscape season', body: 'Designed the intake and climb subsystems.' },
     ],

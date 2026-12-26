@@ -100,7 +100,7 @@ export default defineProject({
     ],
 
     outlook: {
-        now: 'The drone is in early development, so the hardware right now is a test platform. Propulsion has been bench tested at low speeds. Current draw hasn’t been measured yet (the manufacturer lists 178 A at stall). Flight controller is a Pixhawk 6C Mini on ArduCopter, set up with my ground station.',
+        now: 'The drone is in early development, so the hardware right now is a test platform. Propulsion has been bench tested at low speed with props and at high speed without, then run in short powered hop tests in November 2026. Current draw hasn’t been measured yet (the manufacturer lists 178 A at stall). Flight controller is a Pixhawk 6C Mini on ArduCopter, set up with my ground station.',
         next: ['fix motor polarity issue'],
     },
 });

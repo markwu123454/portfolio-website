@@ -24,7 +24,7 @@ export default defineShowcase({
         { label: 'Primary', value: 'SolidWorks' },
         { label: 'Also', value: 'Fusion 360 · Onshape' },
         { label: 'Designed', value: '12 combat · 5 FRC subsystems' },
-        { label: 'Since', value: '2020' },
+        { label: 'Since', value: '2021' },
     ],
 
     feature: {
@@ -51,7 +51,7 @@ export default defineShowcase({
         },
         {
             title: 'Rebuilt indexer',
-            caption: 'Indexer, storage and superstructure on the 2026 robot.',
+            caption: 'The 2026 robot’s indexer, including storage and superstructure.',
             media: <CadRender src={rebuilt} alt="CAD of Team 3473’s 2026 Rebuilt robot with purple TEAM SPROCKET bumpers." />,
             href: '/projects/sprocket-frc',
         },

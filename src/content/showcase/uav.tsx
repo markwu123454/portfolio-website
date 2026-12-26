@@ -16,7 +16,7 @@ export default defineShowcase({
     num: '#S05',
     topic: 'UAV',
     title: 'Drones that fly.',
-    subtitle: 'A fixed-wing in the air, a tailsitter on the bench.',
+    subtitle: 'A fixed-wing in the air, a tailsitter in hop tests.',
     description: 'UAV work: the Aetherius fixed-wing, a custom ArduPilot ground station, and the Caelifer coaxial EDF tailsitter.',
 
     stats: [

@@ -179,7 +179,7 @@ export const WORK: WorkItem[] = [
         slug: 'caelifer',
         title: 'Caelifer',
         line: 'Tube-launchable coaxial EDF drone',
-        text: 'Tube-launchable coaxial EDF tailsitter in a 150 mm finless airframe, steered by servo-actuated exhaust vanes with no external control surfaces. The photos show its test platform.',
+        text: 'Tube-launchable coaxial EDF tailsitter in a 150 mm finless airframe, steered by servo-actuated exhaust vanes with no external control surfaces. Both fans get the same throttle, so yaw comes from the vanes too. The photos show its test platform.',
         tile: { src: caeliferHop },
         photos: [
             { src: caeliferHop, alt: 'The Caelifer test platform just off a garage floor, blowing dust under it.', caption: 'The test platform during a hop test.' },
@@ -194,7 +194,7 @@ export const WORK: WorkItem[] = [
         slug: 'sprocketstats',
         title: 'SprocketStats',
         line: 'Match scouting for FRC',
-        text: 'Scouting app, match prediction and data sharing for Team 3473, plus computer vision work on match video. Used live at 3 competitions, now handed off to the team.',
+        text: 'Scouting app, match prediction and data sharing for Team 3473, plus computer vision work on match video. Used live at 3 competitions, now handed off to the team. The video work locates the camera from the field’s AprilTags, and scores each bumper read against the six teams in the match.',
         tile: { src: scoutingApp, position: '60% 40%' },
         ratio: '16/10',
         links: [{ label: 'sprocketstats.com', href: 'https://sprocketstats.com' }],
@@ -209,7 +209,7 @@ export const WORK: WorkItem[] = [
         slug: 'harbinger',
         title: 'Harbinger',
         line: 'Pan and tilt camera tracker',
-        text: 'Motorized pan and tilt mount that turns a small camera to follow a face or hand. Two gimbal motors drive it through a geared differential, with field-oriented control on an ESP32.',
+        text: 'Motorized pan and tilt mount that turns a small camera to follow a face or hand. Two gimbal motors drive it through a geared differential, with field-oriented control on an ESP32. A Kalman filter on each axis makes up for the 100 ms or so that hand detection takes.',
         tile: { src: harbingerTurret, position: '50% 40%' },
         links: [
             { label: 'Firmware (older version)', href: 'https://github.com/markwu123454/Harbinger' },

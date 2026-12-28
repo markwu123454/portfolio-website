@@ -5,12 +5,8 @@
  *
  * To add a project, drop two files in /hero and run it again:
  *   05-name.mp4    the trimmed clip (any size or frame rate, sound is dropped)
- *   05-name.json   title, line, href and buttons (copy an existing one)
+ *   05-name.json   title, line and href (copy an existing one)
  * Clips play in filename order. Needs ffmpeg on the PATH.
- *
- * Button positions are keyframes: [seconds into this clip, x, y], where x
- * and y run 0-1 from the top left. Positions between keyframes are
- * interpolated, and one keyframe is enough for something that stays put.
  *
  * "overlay": "flight" draws flight instruments from an ArduPilot log. See
  * flight-hud.py. "overlay": "turret" draws the 3D turret from a Harbinger
@@ -67,7 +63,7 @@ const clips = names.map((name) => {
     const frames = Math.floor(seconds * FPS + 0.01);
     const start = frame / FPS;
     frame += frames;
-    const { buttons = [], second: label, ...rest } = meta;
+    const { second: label, ...rest } = meta;
     const extra = path.join(CLIPS, `${name}-second.mp4`);
     let second;
     if (existsSync(extra)) {
@@ -89,7 +85,6 @@ const clips = names.map((name) => {
                 box: [BOX.x, BOX.y, BOX.w, round(BOX.w * (16 / 9) / second.shape, 4)],
                 pane: round(Math.min(1, second.shape / (16 / 9)), 4),
             } }),
-            buttons: buttons.map((b) => ({ ...b, keys: b.keys.map(([t, x, y]) => [round(start + t, 3), x, y]) })),
         },
     };
 });

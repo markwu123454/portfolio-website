@@ -2,6 +2,5 @@
     "title": "Aetherius",
     "line": "A fixed-wing UAV, and the ground station I built for it.",
     "href": "#aetherius",
-    "overlay": "flight",
-    "buttons": []
+    "overlay": "flight"
 }

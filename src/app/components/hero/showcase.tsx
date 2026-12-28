@@ -16,6 +16,9 @@
  * map or extra footage that desktop shows on top of it. Overlays reach it
  * with "top-full h-full", since it's exactly one video frame further down.
  *
+ * /#play-caelifer starts on that clip and repeats it until someone uses the
+ * bar or picks another. The name is the clip's id in timeline.json.
+ *
  * Clips and text come from timeline.json, which scripts/build-hero.mjs
  * generates. To add a project, see that file.
  */
@@ -53,6 +56,10 @@ function clipAt(t: number) {
     return i === -1 ? CLIPS.length - 1 : i;
 }
 
+/** The clip a "#play-caelifer" address asks for, or -1. */
+const linkedClip = () => CLIPS.findIndex((c) => window.location.hash === `#play-${c.id}`);
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function HeroShowcase() {
     const stage = useRef<HTMLDivElement>(null);
     const video = useRef<HTMLVideoElement>(null);
@@ -80,7 +87,7 @@ export function HeroShowcase() {
     const [failed, setFailed] = useState(false);
     const [scouting, setScouting] = useState<ScoutingData | null>(null);
     const [layers, setLayers] = useState<Record<Layer, boolean>>({ pose: false, ocr: false, score: false, field: true });
-    /** The clip someone is trying layers on. It repeats until they move to another. */
+    /** The clip a link asked for, or that someone is trying layers on. It repeats until they move the video themselves. */
     const staying = useRef<number | null>(null);
 
     const clip = CLIPS[active];
@@ -111,7 +118,8 @@ export function HeroShowcase() {
     const sync = useCallback((t: number) => {
         const stay = staying.current === null ? null : CLIPS[staying.current];
         const v = video.current;
-        if (v && stay && !v.seeking && !dragging.current && t > stay.end - 0.1) {
+        // Before the start: the last clip ran into the video's own loop, or the first frame came before the jump to a linked clip.
+        if (v && stay && !v.seeking && !dragging.current && (t > stay.end - 0.1 || t < stay.start - 0.02)) {
             v.currentTime = stay.start + 0.02;
             return;
         }
@@ -154,7 +162,7 @@ export function HeroShowcase() {
     useLayoutEffect(() => sync(now.current), [active, scouting, sync]);
 
     useEffect(() => {
-        setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        setPaused(reducedMotion());
         import('@/content/hero/scouting.json').then((m) => setScouting(m.default as unknown as ScoutingData));
         const watcher = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.2 });
         if (stage.current) watcher.observe(stage.current);
@@ -247,15 +255,44 @@ export function HeroShowcase() {
     }, [onScreen, covered, failed, togglePlay]);
 
     /** Move the bar right away, and the video as fast as it can keep up. */
-    const seek = (to: number) => {
-        staying.current = null;
-        const t = Math.min(LAST, Math.max(0, to));
+    const move = useCallback((t: number) => {
         placeBar(t);
         const v = video.current;
         if (!v) return;
         if (v.seeking) queued.current = t;
         else v.currentTime = t;
+    }, [placeBar]);
+
+    /** The same, when it's someone using the controls. That ends any repeating. */
+    const seek = (to: number) => {
+        staying.current = null;
+        // Drop #play-..., or closing a project panel would go back to it and start that clip again.
+        if (linkedClip() !== -1) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        move(Math.min(LAST, Math.max(0, to)));
     };
+
+    // Start on the clip in the address, before the first one is painted.
+    useLayoutEffect(() => {
+        const follow = () => {
+            const n = linkedClip();
+            if (n === -1 || n === staying.current) return false;
+            const t = CLIPS[n].start + 0.02;
+            // The poster is from the first clip.
+            video.current?.removeAttribute('poster');
+            staying.current = n;
+            move(t);
+            sync(t);
+            return true;
+        };
+        const onHash = () => {
+            if (!follow()) return;
+            setPaused(reducedMotion());
+            window.scrollTo(0, 0);
+        };
+        follow();
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, [move, sync]);
 
     const timeAt = (clientX: number) => {
         const bars = CLIPS.map((c, i) => ({ c, box: segments.current[i]!.getBoundingClientRect() })).filter(({ box }) => box.width > 0);

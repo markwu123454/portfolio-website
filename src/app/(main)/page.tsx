@@ -6,7 +6,8 @@
  * else is written right here.
  *
  * #work, #about, #experiments and #contact are linked from the menu, the
- * footer and redirects in next.config.ts. Any project's #slug opens its panel.
+ * footer and redirects in next.config.ts. Any project's #slug opens its panel,
+ * and #play-slug starts the video on its clip.
  */
 
 import Link from 'next/link';
